@@ -3,7 +3,7 @@
 APK compatible desde Android 6 (API 23). La app muestra el panel alojado por el puente local de la PC; no ejecuta Fallout 4 ni el plugin en la tablet.
 
 1. Instala `PipBoyExterno-Android6.apk`.
-2. En la PC que ejecuta Fallout 4, inicia el puente con `start-android.bat`.
+2. En la PC que ejecuta Fallout 4, inicia el puente con `start.bat`.
 3. Conecta la tablet a la misma red Wi-Fi y toca **Buscar PC en Wi-Fi**.
 4. Elige la PC encontrada. Si la búsqueda no funciona, puedes escribir la dirección local que muestra la PC, como `192.168.1.25:47831`.
 
