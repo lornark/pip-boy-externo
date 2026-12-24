@@ -1,6 +1,8 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
+const dgram = require('node:dgram');
 
 const PORT = Number(process.env.F4IC_PORT || 47831);
 const HOST = process.env.F4IC_HOST || '127.0.0.1';
@@ -100,7 +102,6 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, HOST, () => {
   console.log(`Pip-Boy Externo: http://127.0.0.1:${PORT}`);
   if (HOST !== '127.0.0.1') {
-    const os = require('node:os');
     for (const [name, addresses] of Object.entries(os.networkInterfaces())) {
       for (const address of addresses || []) {
         if (address.family === 'IPv4' && !address.internal) console.log(`Android (misma Wi-Fi): http://${address.address}:${PORT}`);
@@ -109,4 +110,30 @@ server.listen(PORT, HOST, () => {
     console.log('Solo comparte este enlace con dispositivos de tu red Wi-Fi de confianza.');
   }
 });
+
+if (process.env.F4IC_DISCOVERY === '1') {
+  const DISCOVERY_PORT = 47832;
+  const discovery = dgram.createSocket('udp4');
+  const ipNumber = value => value.split('.').reduce((result, octet) => ((result << 8) | Number(octet)) >>> 0, 0);
+  function addressForPeer(peer) {
+    const peerNumber = ipNumber(peer);
+    for (const addresses of Object.values(os.networkInterfaces())) {
+      for (const address of addresses || []) {
+        if (address.family !== 'IPv4' || address.internal || !address.netmask) continue;
+        const mask = ipNumber(address.netmask);
+        if ((peerNumber & mask) === (ipNumber(address.address) & mask)) return address.address;
+      }
+    }
+    return null;
+  }
+  discovery.on('message', (message, remote) => {
+    if (message.toString() !== 'F4IC_DISCOVER_V1') return;
+    const address = addressForPeer(remote.address);
+    if (!address) return;
+    const reply = Buffer.from(JSON.stringify({ name: os.hostname(), url: `http://${address}:${PORT}` }));
+    discovery.send(reply, remote.port, remote.address);
+  });
+  discovery.on('error', error => console.error(`Búsqueda Wi-Fi: ${error.message}`));
+  discovery.bind(DISCOVERY_PORT, '0.0.0.0', () => console.log(`Búsqueda Wi-Fi activa en UDP ${DISCOVERY_PORT}`));
+}
 

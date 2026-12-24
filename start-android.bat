@@ -10,6 +10,7 @@ if errorlevel 1 (
 echo Iniciando el panel para que lo abra una tablet en la misma Wi-Fi...
 echo Si Windows pregunta, permite el acceso solo en redes privadas.
 set F4IC_HOST=0.0.0.0
+set F4IC_DISCOVERY=1
 node server.js
 pause
 

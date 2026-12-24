@@ -30,7 +30,7 @@ La página pública de GitHub funciona en la PC local. Para Android, usa la dire
 
 ### APK para Android 6+
 
-Descarga e instala [PipBoyExterno-Android6.apk](android/PipBoyExterno-Android6.apk) en la tablet. En Android, permite la instalación desde la aplicación que usaste para abrir el archivo. Abre el APK, escribe la dirección mostrada por `start-android.bat` en la PC y toca **Conectar al juego**. La app recuerda esa dirección para la próxima vez. El código fuente está en `android/`.
+Descarga e instala [PipBoyExterno-Android6.apk](android/PipBoyExterno-Android6.apk) en la tablet. En Android, permite la instalación desde la aplicación que usaste para abrir el archivo. Abre el APK y toca **Buscar PC en Wi-Fi**; elige la computadora encontrada para conectar. Ambos dispositivos deben estar en la misma red, y `start-android.bat` debe seguir abierto en la PC. También puedes escribir la dirección manualmente. El código fuente está en `android/`.
 
 ## Privacidad
 
