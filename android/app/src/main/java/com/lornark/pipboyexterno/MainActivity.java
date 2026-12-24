@@ -33,13 +33,11 @@ import java.util.Map;
 
 public class MainActivity extends Activity {
     private static final int BG = Color.rgb(16, 21, 19);
-    private static final int PANEL = Color.rgb(25, 34, 29);
     private static final int GREEN = Color.rgb(139, 211, 107);
     private EditText addressInput;
     private Button searchButton;
     private WebView webView;
     private TextView message;
-    private LinearLayout connectionBar;
 
     @Override
     public void onCreate(Bundle state) {
@@ -237,27 +235,6 @@ public class MainActivity extends Activity {
     }
 
     private void showPanel(String url) {
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(BG);
-        connectionBar = new LinearLayout(this);
-        connectionBar.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        connectionBar.setPadding(dp(12), dp(5), dp(12), dp(5));
-        connectionBar.setBackgroundColor(PANEL);
-
-        Button change = new Button(this);
-        change.setText("Wi-Fi / PC");
-        change.setTextSize(12);
-        change.setOnClickListener(v -> showConnectScreen());
-        connectionBar.addView(change, new LinearLayout.LayoutParams(-2, dp(44)));
-        TextView address = label(url, 12, Color.LTGRAY);
-        address.setSingleLine(true);
-        address.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
-        LinearLayout.LayoutParams addressParams = new LinearLayout.LayoutParams(0, -2, 1);
-        addressParams.leftMargin = dp(10);
-        connectionBar.addView(address, addressParams);
-        root.addView(connectionBar);
-
         webView = new WebView(this);
         webView.setBackgroundColor(BG);
         webView.getSettings().setJavaScriptEnabled(true);
@@ -277,8 +254,7 @@ public class MainActivity extends Activity {
                 if (request.isForMainFrame()) showConnectionError();
             }
         });
-        root.addView(webView, new LinearLayout.LayoutParams(-1, 0, 1));
-        setContentView(root);
+        setContentView(webView);
         webView.loadUrl(url);
     }
 
