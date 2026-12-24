@@ -5,3 +5,9 @@ plugin-update-status.txt
 install-plugin-after-game-exit.ps1
 .DS_Store
 Thumbs.db
+android/.gradle/
+android/.gradle-local/
+android/build/
+android/app/build/
+android/local.properties
+

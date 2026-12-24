@@ -28,6 +28,10 @@ La DLL incluida está hecha para el runtime 1.11.240. Otras versiones necesitan 
 
 La página pública de GitHub funciona en la PC local. Para Android, usa la dirección local mostrada por `start-android.bat`; así el navegador antiguo no necesita conectarse a la PC mediante la página HTTPS pública. Windows puede preguntar si permites conexiones: acepta solo en redes privadas de confianza. No compartas el enlace de red local con personas fuera de tu Wi-Fi.
 
+### APK para Android 6+
+
+Descarga e instala [PipBoyExterno-Android6.apk](android/PipBoyExterno-Android6.apk) en la tablet. En Android, permite la instalación desde la aplicación que usaste para abrir el archivo. Abre el APK, escribe la dirección mostrada por `start-android.bat` en la PC y toca **Conectar al juego**. La app recuerda esa dirección para la próxima vez. El código fuente está en `android/`.
+
 ## Privacidad
 
 F4SE envía el estado del juego al servidor local de la PC. En modo Android, el puente queda visible para dispositivos de la misma red Wi-Fi mientras `start-android.bat` siga abierto. No hay cuenta, nube, telemetría ni carga de inventario a GitHub.
