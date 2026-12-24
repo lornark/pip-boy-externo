@@ -6,13 +6,14 @@ Panel complementario para consultar en una segunda pantalla el inventario, conte
 
 La página pública es: **https://lornark.github.io/pip-boy-externo/**
 
-La página se abre en el navegador de la misma PC donde corre Fallout 4 y se conecta únicamente al puente local de esa PC (`127.0.0.1:47831`). GitHub entrega los archivos de la página; el inventario y el estado del juego no se envían a GitHub.
+La página pública se abre en el navegador de la misma PC donde corre Fallout 4. Para usar un dispositivo Android en la misma Wi-Fi, inicia `start-android.bat` en la PC y abre en la tablet la dirección de red local que muestra la ventana. El inventario y el estado del juego se quedan en tu red local.
 
 ## Requisitos
 
 - Fallout 4 para Steam, runtime **1.11.240**.
 - F4SE **0.7.9** compatible con ese runtime.
-- Windows y Node.js para el panel local.
+- Windows y Node.js en la PC que ejecuta Fallout 4.
+- Android 6 o posterior con un navegador compatible, y la tablet conectada a la misma Wi-Fi que la PC.
 
 La DLL incluida está hecha para el runtime 1.11.240. Otras versiones necesitan una compilación compatible.
 
@@ -21,18 +22,19 @@ La DLL incluida está hecha para el runtime 1.11.240. Otras versiones necesitan 
 1. Instala F4SE para tu versión de Fallout 4.
 2. Descarga este repositorio con **Code → Download ZIP** y extrae la carpeta.
 3. Ejecuta `install-plugin.bat` y pega la ruta de la carpeta principal de Fallout 4. El instalador copia `InventoryBridge.dll` a `Data\F4SE\Plugins`.
-4. Ejecuta `start.bat` para iniciar el puente local.
+4. Ejecuta `start.bat` para usar el panel en la PC, o `start-android.bat` para abrirlo también desde una tablet conectada a la misma Wi-Fi.
 5. Inicia Fallout 4 con `f4se_loader.exe` y carga una partida.
-6. Abre la página pública en ese mismo PC. También puedes usar el panel local en `http://127.0.0.1:47831`.
+6. En la tablet, abre la dirección `http://...:47831` que aparece al ejecutar `start-android.bat`. Deja abierta la ventana del puente mientras juegas.
 
-No uses la página desde otro dispositivo: por diseño, el puente solo escucha en tu propio PC. Si el navegador pregunta si permites acceso a la red local, permite la conexión para `lornark.github.io`.
+La página pública de GitHub funciona en la PC local. Para Android, usa la dirección local mostrada por `start-android.bat`; así el navegador antiguo no necesita conectarse a la PC mediante la página HTTPS pública. Windows puede preguntar si permites conexiones: acepta solo en redes privadas de confianza. No compartas el enlace de red local con personas fuera de tu Wi-Fi.
 
 ## Privacidad
 
-F4SE envía el estado del juego al servidor local de tu equipo. La página del navegador lo lee desde `127.0.0.1`; no hay cuenta, nube, telemetría ni carga de inventario a GitHub.
+F4SE envía el estado del juego al servidor local de la PC. En modo Android, el puente queda visible para dispositivos de la misma red Wi-Fi mientras `start-android.bat` siga abierto. No hay cuenta, nube, telemetría ni carga de inventario a GitHub.
 
 ## Compilar el plugin
 
 `plugin\build.bat` compila `plugin\InventoryBridge.cpp` para runtime 1.11.240 si tienes instaladas las herramientas de C++ de Visual Studio.
 
 Este proyecto no está afiliado ni respaldado por Bethesda.
+

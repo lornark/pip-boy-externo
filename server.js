@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const PORT = Number(process.env.F4IC_PORT || 47831);
+const HOST = process.env.F4IC_HOST || '127.0.0.1';
 const ROOT = __dirname;
 const allowedOrigins = new Set([
   `http://127.0.0.1:${PORT}`,
@@ -15,7 +16,9 @@ const clients = new Set();
 
 function rejectUntrustedOrigin(req, res) {
   const origin = req.headers.origin;
-  if (!origin || allowedOrigins.has(origin)) return false;
+  // In LAN mode, serve the page and its API from the same host. This lets an
+  // older Android browser use the panel without cross-origin requests.
+  if (!origin || allowedOrigins.has(origin) || origin === `http://${req.headers.host}`) return false;
   res.writeHead(403, { 'Cache-Control': 'no-store', 'Vary': 'Origin' });
   res.end('Origin not allowed');
   return true;
@@ -94,4 +97,16 @@ const server = http.createServer((req, res) => {
   send(req, res, 404, JSON.stringify({ error: 'Not found' }));
 });
 
-server.listen(PORT, '127.0.0.1', () => console.log(`Pip-Boy Externo: http://127.0.0.1:${PORT}`));
+server.listen(PORT, HOST, () => {
+  console.log(`Pip-Boy Externo: http://127.0.0.1:${PORT}`);
+  if (HOST !== '127.0.0.1') {
+    const os = require('node:os');
+    for (const [name, addresses] of Object.entries(os.networkInterfaces())) {
+      for (const address of addresses || []) {
+        if (address.family === 'IPv4' && !address.internal) console.log(`Android (misma Wi-Fi): http://${address.address}:${PORT}`);
+      }
+    }
+    console.log('Solo comparte este enlace con dispositivos de tu red Wi-Fi de confianza.');
+  }
+});
+
